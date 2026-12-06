@@ -16,7 +16,7 @@ export const BIRTHDAY_CONFIG = {
 
   // Featured video in the "my favourite human" section (placed in public/Noodles.mp4)
   featuredVideo: {
-    src: "/Noodles.mp4",
+    src: `${import.meta.env.BASE_URL}Noodles.mp4`,
     caption: "my favourite human",
     date: "Always",
     note: "Day one energy",
@@ -74,7 +74,7 @@ I hope this year gives back every ounce of kindness, warmth, and magic you pour 
 
 I'm endlessly grateful for you. Happy Birthday! 🤍`,
 
-  // Background music file placed in public/
-  musicSrc: "/perfect-instrumental.mp3",
+  // Background music file placed in public/perfect-instrumental.mp3
+  musicSrc: `${import.meta.env.BASE_URL}perfect-instrumental.mp3`,
   musicTitle: "Perfect (Instrumental)",
 };

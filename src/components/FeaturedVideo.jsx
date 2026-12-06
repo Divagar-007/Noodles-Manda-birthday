@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { resolveAssetUrl } from "../utils/assetUrl";
 
 export function FeaturedVideo({ video, fxRef, onPauseBgMusic, onResumeBgMusic }) {
   const sectionRef = useRef(null);
@@ -20,6 +21,8 @@ export function FeaturedVideo({ video, fxRef, onPauseBgMusic, onResumeBgMusic })
   }, []);
 
   if (!video) return null;
+
+  const videoSrc = resolveAssetUrl(video.src);
 
   const handlePointerMove = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -46,7 +49,8 @@ export function FeaturedVideo({ video, fxRef, onPauseBgMusic, onResumeBgMusic })
     }
   };
 
-  const handlePauseOrEnd = () => {
+  const handlePause = (e) => {
+    if (e?.currentTarget?.seeking) return;
     if (wasMusicPlayingRef.current && onResumeBgMusic) {
       wasMusicPlayingRef.current = false;
       onResumeBgMusic();
@@ -54,7 +58,10 @@ export function FeaturedVideo({ video, fxRef, onPauseBgMusic, onResumeBgMusic })
   };
 
   const handleEnded = () => {
-    handlePauseOrEnd();
+    if (wasMusicPlayingRef.current && onResumeBgMusic) {
+      wasMusicPlayingRef.current = false;
+      onResumeBgMusic();
+    }
     fxRef.current?.confetti(90, window.innerWidth / 2, window.innerHeight * 0.45);
   };
 
@@ -78,12 +85,12 @@ export function FeaturedVideo({ video, fxRef, onPauseBgMusic, onResumeBgMusic })
             {video.date} · {video.note}
           </span>
           <video
-            src={video.src}
+            src={videoSrc}
             controls
             playsInline
             preload="metadata"
             onPlay={handlePlay}
-            onPause={handlePauseOrEnd}
+            onPause={handlePause}
             onEnded={handleEnded}
           />
         </div>

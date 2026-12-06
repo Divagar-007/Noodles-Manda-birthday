@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { resolveAssetUrl } from "../utils/assetUrl";
 
 /*
- * Plays the configured background MP3 track (e.g. /perfect-instrumental.mp3)
+ * Plays the configured background MP3 track (e.g. perfect-instrumental.mp3)
  * with smooth fade-in, pause/resume support for the featured video, and
  * a light UI sparkle chime for interactive cards and celebrations.
  */
@@ -44,16 +45,21 @@ export function useBirthdayMusic(musicSrc, musicTitle = "Perfect (Instrumental)"
     }
   }, []);
 
+  const resolvedMusicSrc = resolveAssetUrl(musicSrc);
+
   const ensureAudio = useCallback(() => {
     if (!audioRef.current) {
-      const el = new Audio(musicSrc);
+      const el = new Audio(resolvedMusicSrc);
       el.loop = true;
       el.preload = "auto";
       el.volume = 0;
       audioRef.current = el;
+    } else if (audioRef.current.getAttribute("data-src") !== resolvedMusicSrc) {
+      audioRef.current.src = resolvedMusicSrc;
     }
+    audioRef.current.setAttribute("data-src", resolvedMusicSrc);
     return audioRef.current;
-  }, [musicSrc]);
+  }, [resolvedMusicSrc]);
 
   const fadeInAudio = useCallback((el, targetVol = 0.72) => {
     clearInterval(fadeTimerRef.current);

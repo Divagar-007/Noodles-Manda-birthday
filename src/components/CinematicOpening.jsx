@@ -65,14 +65,14 @@ export function CinematicOpening({ friendName, subtitle, openingLines, fxRef, on
           </p>
         ) : (
           <>
-            <h1 className="opening-title" aria-label={friendName}>
-              {[...friendName].map((ch, i) => (
+            <h1 className="opening-title" aria-label={subtitle}>
+              {[...subtitle].map((ch, i) => (
                 <span key={i} className="ch" style={{ animationDelay: `${i * 0.09}s` }}>
                   {ch === " " ? "\u00A0" : ch}
                 </span>
               ))}
             </h1>
-            <p className={`opening-sub ${showSub ? "show" : ""}`}>{subtitle}</p>
+            <p className={`opening-sub ${showSub ? "show" : ""}`}>{friendName}</p>
           </>
         )}
       </section>

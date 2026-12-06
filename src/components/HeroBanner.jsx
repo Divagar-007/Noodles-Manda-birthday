@@ -9,8 +9,8 @@ export function HeroBanner({ friendName, subtitle }) {
         <span>✦</span>
       </div>
 
-      <h1 className="hero-title">{friendName}</h1>
-      <p className="hero-subtitle">{subtitle} 🤍</p>
+      <h1 className="hero-title">{subtitle}</h1>
+      <p className="hero-subtitle">{friendName} 🤍</p>
 
       <div className="scroll-cue">
         <div className="scroll-mouse" />
